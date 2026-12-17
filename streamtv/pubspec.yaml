@@ -1,0 +1,20 @@
+name: streamtv
+description: Streaming TV gratuit basé sur le catalogue public iptv-org.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: ^2.9.2          # Android : moteur ExoPlayer / AndroidX Media3 (HLS, DASH, MP4, TS)
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  cached_network_image: ^3.4.1
+  wakelock_plus: ^1.2.8
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
