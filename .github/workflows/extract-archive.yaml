@@ -1,0 +1,48 @@
+
+name: Extract Streaming TV Archive
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "streamtv.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
+
+      - name: Extract archive
+        run: |
+          mkdir -p extracted
+          unzip -o streamtv.zip -d extracted
+
+      - name: Display extracted files
+        run: |
+          echo "Archive contents:"
+          find extracted -type f
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cp -a extracted/. .
+          rm -rf extracted
+
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract Streaming TV archive"
+            git push
+          else
+            echo "No changes to commit"
+          fi
